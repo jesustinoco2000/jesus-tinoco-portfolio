@@ -62,6 +62,10 @@ test('keyboard skip link reaches the main content', async ({ page }) => {
   await expect(focused).toHaveAttribute('href', '#main');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
+  await page.keyboard.press('Tab');
+  expect(await page.locator(':focus').evaluate((element) => Boolean(element.closest('main')))).toBe(
+    true,
+  );
 });
 
 test('language links navigate to real translated documents', async ({ page }) => {
@@ -100,5 +104,8 @@ test('capture desktop and mobile evidence', async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/es/');
     await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
+    if (label === 'desktop') {
+      await page.screenshot({ path: 'artifacts/hero-desktop.png', fullPage: false });
+    }
   }
 });
