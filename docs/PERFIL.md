@@ -3,6 +3,7 @@
 Fuente privada: CV JESUS_TINOCO_09_11.pdf, modificado 15/12/2025, leído desde Google Drive el 16/12/2026. No se ha copiado el CV íntegro al repositorio ni se adjuntan datos de teléfono o domicilio. Reconfirmar vigencia antes de publicar.
 
 ## Lo documentado
+
 - Jesús Tinoco Álvarez. Ingeniería de Telecomunicaciones, Universidad de Sevilla, 2018–julio de 2025.
 - Fujitsu: Cloud Engineer, Access Management & Automation desde junio de 2025 según ese CV. Okta, Workflows, Python y PowerShell. No asumir continuidad actual sin confirmación.
 - AICIA: prácticas de diseño electrónico, octubre de 2024–marzo de 2025. Simulación, validación de laboratorio y documentación.
@@ -12,9 +13,11 @@ Fuente privada: CV JESUS_TINOCO_09_11.pdf, modificado 15/12/2025, leído desde G
 - Otros proyectos descritos: VHDL/OFDM, STM32, redes VLAN/QoS, Codesys, optimización con Python y receptor óptico.
 
 ## Interpretación profesional
+
 Posicionamiento propuesto: ingeniero que automatiza sistemas, desde el dispositivo hasta la infraestructura cloud. IAM aporta un problema real; electrónica y edge AI aportan diferenciación. Terraform e IA agéntica deben demostrarse con proyectos verificables, sin presentarlos como experiencia profesional ya acreditada.
 
 Evitar dispersar la portada con todas las tecnologías. Priorizar cloud/IAM/automatización y usar el proyecto de pistachos para enseñar integración hardware-software. Objetivos de puestos pendientes de confirmar: Cloud Automation Engineer, Cloud Engineer o evolución a Platform/DevOps.
 
 ## Pendiente de actualizar
+
 Puesto actual, certificaciones nuevas, estado del proyecto de pistachos, enlaces a demos, nivel de alemán y preferencia de mercado laboral. Las cifras de ahorro del CV requieren confirmar contexto y autorización antes de publicación.
