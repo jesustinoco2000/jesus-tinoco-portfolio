@@ -18,18 +18,18 @@ Liquid glass: reservarlo para la navegación flotante y un pequeño rótulo sobr
 
 ## Tokens
 
-| Token | Valor inicial | Uso |
-|---|---|---|
-| Fondo principal | `#F5F5F3` | Blanco cálido, evita sensación clínica |
-| Superficie | `#FFFFFF` | Proyecto, CV y contenido detallado |
-| Texto principal | `#191C20` | Titulares y cuerpo |
-| Texto secundario | `#535A64` | Introducciones, fechas y anotaciones |
-| Acento | `#2157C9` | Enlaces, foco y nodo activo |
-| Borde | `#D9DDE2` | Separadores discretos |
-| Fondo oscuro puntual | `#151A23` | Una sección técnica, si aporta contraste narrativo |
-| Cristal | `rgba(255,255,255,.82)` | Navegación con fallback blanco |
-| Sombra flotante | `0 8px 32px rgba(20,30,50,.08)` | Navegación y objeto gráfico |
-| Radio | 16px / 24px / 999px | Superficies / visual / controles cápsula |
+| Token                | Valor inicial                   | Uso                                                |
+| -------------------- | ------------------------------- | -------------------------------------------------- |
+| Fondo principal      | `#F5F5F3`                       | Blanco cálido, evita sensación clínica             |
+| Superficie           | `#FFFFFF`                       | Proyecto, CV y contenido detallado                 |
+| Texto principal      | `#191C20`                       | Titulares y cuerpo                                 |
+| Texto secundario     | `#535A64`                       | Introducciones, fechas y anotaciones               |
+| Acento               | `#2157C9`                       | Enlaces, foco y nodo activo                        |
+| Borde                | `#D9DDE2`                       | Separadores discretos                              |
+| Fondo oscuro puntual | `#151A23`                       | Una sección técnica, si aporta contraste narrativo |
+| Cristal              | `rgba(255,255,255,.82)`         | Navegación con fallback blanco                     |
+| Sombra flotante      | `0 8px 32px rgba(20,30,50,.08)` | Navegación y objeto gráfico                        |
+| Radio                | 16px / 24px / 999px             | Superficies / visual / controles cápsula           |
 
 Espaciado base de 8px. Contenedor máximo 1200px; márgenes fluidos entre 24 y 64px. Separación de secciones entre 88 y 144px. No usar radio de cápsula para todo. Revalidar contraste con los colores finales, especialmente sobre cristal y fondos variables.
 
@@ -106,15 +106,15 @@ Correo, LinkedIn y GitHub. Pie con idioma y copyright. Sin formulario que aparen
 
 ## Movimiento
 
-| Interacción | Especificación inicial |
-|---|---|
-| Entrada de portada | Texto visible desde el primer render; desplazamiento decorativo opcional de 12px y opacidad en 500ms, sin ocultar información si falla JS |
-| Navegación | Cambio de fondo/sombra en 180–220ms; enlaces sin rebote magnético |
-| Gráfico de señal | Dibujo progresivo SVG de 700–1000ms una sola vez cuando está visible; no bucle continuo |
-| Entrada de sección | Desplazamiento vertical de 16–24px y opacidad en 450–650ms; escalonado máximo 70ms |
-| Proyecto | Imagen/esquema escala hasta 1.015 en 300ms al hover, también con foco; sin mover el objetivo de clic |
-| Transición entre capítulos | Continuidad mediante línea y composición; si hay parallax, limitar a 24px y desactivarlo en táctil/reduced-motion |
-| Cambio de idioma | Mantener contexto de sección cuando sea viable, sin introducción repetida ni efecto de escritura |
+| Interacción                | Especificación inicial                                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Entrada de portada         | Texto visible desde el primer render; desplazamiento decorativo opcional de 12px y opacidad en 500ms, sin ocultar información si falla JS |
+| Navegación                 | Cambio de fondo/sombra en 180–220ms; enlaces sin rebote magnético                                                                         |
+| Gráfico de señal           | Dibujo progresivo SVG de 700–1000ms una sola vez cuando está visible; no bucle continuo                                                   |
+| Entrada de sección         | Desplazamiento vertical de 16–24px y opacidad en 450–650ms; escalonado máximo 70ms                                                        |
+| Proyecto                   | Imagen/esquema escala hasta 1.015 en 300ms al hover, también con foco; sin mover el objetivo de clic                                      |
+| Transición entre capítulos | Continuidad mediante línea y composición; si hay parallax, limitar a 24px y desactivarlo en táctil/reduced-motion                         |
+| Cambio de idioma           | Mantener contexto de sección cuando sea viable, sin introducción repetida ni efecto de escritura                                          |
 
 Curva común: `cubic-bezier(.22, 1, .36, 1)`. Respuestas de controles 150–220ms; transiciones narrativas hasta 650ms. Evitar animar blur o filtros grandes continuamente. Animar transform/opacity; el backdrop blur queda fijo y pequeño.
 

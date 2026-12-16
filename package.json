@@ -1,0 +1,25 @@
+{
+  "name": "jesus-tinoco-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A personal engineering portfolio, from the device to the cloud.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node --test scripts/verify.test.mjs",
+    "check": "npm run build && npm test && npm run verify",
+    "preview": "python -m http.server 8080 --bind 127.0.0.1 --directory site/dist",
+    "test:browser": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.3"
+  }
+}

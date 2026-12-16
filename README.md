@@ -1,0 +1,38 @@
+# Jesús Tinoco — Portfolio
+
+A personal engineering portfolio connecting electronics, applied AI, IAM automation and cloud. Built as a lightweight, multilingual static website with a restrained glass navigation layer and progressive motion.
+
+## Development
+
+Node.js 22 LTS is recommended. Runtime dependencies: none.
+
+```powershell
+npm run check
+npm run preview
+```
+
+Open http://localhost:8080. Source lives in `site/`; generated `site/dist/` is not committed. ES, EN and DE are built as separate documents, including content when JavaScript is disabled. Preview uses Python 3.
+
+## Structure
+
+- `site/`: content, templates, CSS, progressive interactions and build script.
+- `scripts/`: build verification and verifier regression tests.
+- `.github/workflows/`: pull request validation and Pages deployment.
+- `.codex/agents/`: cloud, automation, portfolio and independent reviewer contracts.
+- `docs/DESIGN.md`: visual direction, motion and accessibility decisions.
+- `docs/PERFIL.md`: evidence and limits of professional content.
+- `docs/ROADMAP.md`: proposed engineering projects.
+
+## Branches and deployment
+
+`main` is the integration branch. Use short-lived `feat/`, `fix/` and `docs/` branches and a pull request; no permanent development branch. The first landing is reviewed on `feat/landing-foundation`. See CONTRIBUTING.md.
+
+GitHub Pages is configured for Actions deployment. Pushes to `main` build, verify and publish `site/dist`; only the deploy job has write permissions. Hosting uses the repository subpath, with relative assets and language navigation. No custom domain, backend, tracking or paid infrastructure.
+
+## Working with agents
+
+Open this repository folder in Codex and read AGENTS.md. The coordinator assigns scoped work to the four specialist roles, consolidates changes and requests independent review. Custom-role loading depends on the client version. Agent files do not create an autonomous service or separate permission boundary; model usage remains subject to your provider or plan.
+
+## Content status
+
+Professional history is based on a December 2025 CV and is labelled accordingly. Current employment, certifications and project results must be reconfirmed before presenting them as current facts. Proposed labs are labelled as proposals. A German translation does not claim German proficiency. The pistachio illustration is a schematic, not a photograph of the hardware.
