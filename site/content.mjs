@@ -24,14 +24,14 @@ export const content = {
     workIntro: 'Ideas que toman forma.',
     workBody:
       'Un proyecto propio y dos próximas exploraciones. Cada uno, una oportunidad para conectar disciplinas.',
-    projectLabels: ['Proyecto personal · CV 2025', 'Próxima exploración', 'Próxima exploración'],
+    projectLabels: ['Prototipo en desarrollo', 'Próxima exploración', 'Próxima exploración'],
     projects: [
       [
         'Una mirada distinta al pistacho.',
         'Visión artificial, del modelo al mecanismo.',
         'Un clasificador que combina Jetson Orin Nano, una cámara y un sistema electromecánico. La IA sale de la pantalla para actuar sobre el mundo físico.',
         'Edge AI / Python / OpenCV',
-        'Explorar el código',
+        'Saber más',
       ],
       [
         'Menos pasos. Más sentido.',
@@ -49,7 +49,7 @@ export const content = {
       ],
     ],
     projectNote:
-      'Proyecto descrito en mi CV de 2025. Estado del repositorio y resultados pendientes de actualizar.',
+      'Captura, inferencia y control del servo implementados. Integración de cinta y sensor IR pendiente.',
     journey: 'Mi trayectoria',
     journeyTitle: 'Ingeniería de telecomunicaciones. Una mirada hacia el cloud.',
     source:
@@ -118,14 +118,14 @@ export const content = {
     workIntro: 'Ideas taking shape.',
     workBody:
       'One personal project and two future explorations. Each is a chance to connect disciplines.',
-    projectLabels: ['Personal project · 2025 CV', 'Future exploration', 'Future exploration'],
+    projectLabels: ['Prototype in development', 'Future exploration', 'Future exploration'],
     projects: [
       [
         'A fresh look at pistachios.',
         'Computer vision, from model to mechanism.',
         'A classifier combining a Jetson Orin Nano, a camera and an electromechanical system. AI steps off the screen to act on the physical world.',
         'Edge AI / Python / OpenCV',
-        'Explore the code',
+        'Learn more',
       ],
       [
         'Fewer steps. More purpose.',
@@ -142,7 +142,8 @@ export const content = {
         'Project in preparation',
       ],
     ],
-    projectNote: 'Project described in my 2025 CV. Repository status and results need updating.',
+    projectNote:
+      'Capture, inference and servo control implemented. Conveyor and IR sensor integration pending.',
     journey: 'My journey',
     journeyTitle: 'Telecommunications engineering. Looking towards the cloud.',
     source:
@@ -210,18 +211,14 @@ export const content = {
     workIntro: 'Ideen nehmen Gestalt an.',
     workBody:
       'Ein persönliches Projekt und zwei geplante Erkundungen. Jede bietet die Chance, Disziplinen zu verbinden.',
-    projectLabels: [
-      'Persönliches Projekt · Lebenslauf 2025',
-      'Geplantes Projekt',
-      'Geplantes Projekt',
-    ],
+    projectLabels: ['Prototyp in Entwicklung', 'Geplantes Projekt', 'Geplantes Projekt'],
     projects: [
       [
         'Ein neuer Blick auf Pistazien.',
         'Bildverarbeitung: vom Modell zum Mechanismus.',
         'Ein Klassifikator aus Jetson Orin Nano, Kamera und elektromechanischem System. KI verlässt den Bildschirm und wirkt in der physischen Welt.',
         'Edge-KI / Python / OpenCV',
-        'Code ansehen',
+        'Mehr erfahren',
       ],
       [
         'Weniger Schritte. Mehr Sinn.',
@@ -239,7 +236,7 @@ export const content = {
       ],
     ],
     projectNote:
-      'Im Lebenslauf 2025 beschrieben. Repository-Status und Ergebnisse sind noch zu aktualisieren.',
+      'Erfassung, Inferenz und Servosteuerung implementiert. Förderband und IR-Sensor noch zu integrieren.',
     journey: 'Mein Werdegang',
     journeyTitle: 'Telekommunikationstechnik. Der Blick: Richtung Cloud.',
     source:

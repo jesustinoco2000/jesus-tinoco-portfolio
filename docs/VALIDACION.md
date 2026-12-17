@@ -1,5 +1,15 @@
 # Validación de la landing — 16/12/2026
 
+## Caso de estudio del clasificador — 17/12/2026
+
+- Botón «Saber más» y tres páginas de caso: `/es/projects/pistachio/`, `/en/projects/pistachio/`, `/de/projects/pistachio/`.
+- 13 tests unitarios: datos de objetivos, enlaces y límites de publicación de vídeo. Un vídeo privado no expone su ID en HTML; IDs de reproductor inválidos fallan el build.
+- Suite integrada de 50 pruebas Chromium correcta: navegación, tres idiomas, cuatro tamaños, axe, ausencia de JS y vídeo sin solicitudes antes de pulsar. El reproductor público se valida con datos sintéticos y una respuesta local, no compartiendo un archivo privado para las pruebas.
+- Siete HTML y unos 94 KB antes de compresión, incluidos todos los recursos locales. El vídeo externo no se incluye en el peso inicial ni se solicita al abrir la página.
+- Revisión visual de portada del caso y móvil. Estado expresado en hitos, sin porcentaje global inventado; enlace al repositorio marcado como privado.
+- Grabación de demostración localizada y muestreada: 4 min 49 s sin audio, interfaz de detección y estados del prototipo. No se convierte en una métrica de precisión ni se afirma equivalencia con el commit inspeccionado. Permisos actuales privados; activación pública pendiente de autorización del usuario.
+- Se mantienen los límites de cobertura y accesibilidad descritos abajo.
+
 ## Iteración de movimiento y contenido personal — 17/12/2026
 
 - 25 pruebas Chromium correctas, incluidos hobbies/objetivos en tres idiomas, scroll y cambio dinámico de movimiento reducido; axe sin infracciones detectadas.

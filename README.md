@@ -35,6 +35,10 @@ Open this repository folder in Codex and read AGENTS.md. The coordinator assigns
 
 ## Content status
 
+The featured pistachio project opens a dedicated ES/EN/DE case study under `/{locale}/projects/pistachio/`. It separates implemented code from future milestones instead of inventing an overall completion percentage. The repository link is explicitly labelled private.
+
+Video configuration lives in `site/project-media.json`. Keep it disabled with a null ID until a specific Drive file is confirmed and authorized for public link access. Once verified, set `public: true` and its file ID. The player is created only after a click, with a direct Drive fallback; opening the page makes no video request. Never commit private file IDs just to stage an embed.
+
 Hobbies are limited to declared interests in design, AI and automation. Edit `site/goals.json` to record confirmed study progress (0–100) and German current/target CEFR levels. `null` means unknown and renders as text without a progress bar. A study percentage does not represent exam success; language levels are not converted to percentages. Professional positioning is telecommunications engineering, without claiming a specialization in electronics.
 
 Professional history is based on a December 2025 CV and is labelled accordingly. Current employment, certifications and project results must be reconfirmed before presenting them as current facts. Proposed labs are labelled as proposals. A German translation does not claim German proficiency. The pistachio illustration is a schematic, not a photograph of the hardware.
