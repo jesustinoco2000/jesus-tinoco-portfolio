@@ -1,5 +1,12 @@
 # Validación de la landing — 16/12/2026
 
+## Indicador segmentado compartido — 17/12/2026
+
+- Componente único sin JavaScript para proyectos, certificaciones y plan de estudio de alemán. El clasificador muestra 85% en la tarjeta y el caso: 17 de 20 segmentos llenos, valor proporcionado por Jesús como estimación de desarrollo.
+- Los valores desconocidos conservan segmentos neutros y texto pendiente, sin un porcentaje inventado ni rol de operación en curso. CEFR y avance del plan de alemán se mantienen separados.
+- 18 pruebas unitarias correctas, incluidos 0%, 85%, 87,5%, 100%, datos inválidos y escape de etiquetas. Cobertura visual de segmentos, accesibilidad y ausencia de JS verificadas en navegador.
+- Siete HTML y unos 150 KB sin comprimir para todo el sitio, dentro de 150 KiB. No se añaden dependencias ni animaciones continuas.
+
 ## Caso de estudio del clasificador — 17/12/2026
 
 - Botón «Saber más» y tres páginas de caso: `/es/projects/pistachio/`, `/en/projects/pistachio/`, `/de/projects/pistachio/`.

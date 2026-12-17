@@ -1,3 +1,4 @@
+import { renderProgress } from './progress.mjs';
 /** Personal interests and goals: unknown progress is deliberately not a percentage. */
 const copy = {
   es: {
@@ -27,6 +28,7 @@ const copy = {
     german: 'Alemán',
     germanDetail: 'Un objetivo de aprendizaje que quiero seguir paso a paso.',
     pending: 'Progreso por actualizar',
+    study: 'Plan de estudio',
     current: 'Nivel actual',
     target: 'Nivel objetivo',
     unknown: 'Por definir',
@@ -56,6 +58,7 @@ const copy = {
     german: 'German',
     germanDetail: 'A learning goal to work towards step by step.',
     pending: 'Progress to be updated',
+    study: 'Study plan',
     current: 'Current level',
     target: 'Target level',
     unknown: 'To be defined',
@@ -86,6 +89,7 @@ const copy = {
     german: 'Deutsch',
     germanDetail: 'Ein Lernziel, das ich Schritt für Schritt verfolgen möchte.',
     pending: 'Fortschritt noch zu aktualisieren',
+    study: 'Lernplan',
     current: 'Aktuelles Niveau',
     target: 'Zielniveau',
     unknown: 'Noch offen',
@@ -105,6 +109,13 @@ export function validateGoals(goals) {
   if (percent !== null && (!Number.isFinite(percent) || percent < 0 || percent > 100)) {
     throw new Error('AZ-104 study progress must be null or a number between 0 and 100.');
   }
+  const germanPercent = goals.germanStudyPercent ?? null;
+  if (
+    germanPercent !== null &&
+    (!Number.isFinite(germanPercent) || germanPercent < 0 || germanPercent > 100)
+  ) {
+    throw new Error('German study progress must be null or a number between 0 and 100.');
+  }
   for (const key of ['germanCurrent', 'germanTarget']) {
     if (goals[key] !== null && !['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(goals[key])) {
       throw new Error(`${key} must be null or a CEFR level.`);
@@ -121,10 +132,12 @@ export function renderPersonalSections(locale, goals) {
   validateGoals(goals);
   const t = copy[locale];
   const percent = goals.az104StudyPercent;
-  const progress =
-    percent === null
-      ? `<p class="goal-status">${t.pending}</p>`
-      : `<label for="az104-progress">${t.azure} <span class="goal-percent">${percent}%</span></label><progress id="az104-progress" value="${percent}" max="100">${percent}%</progress>`;
+  const progress = renderProgress({ value: percent, label: t.study, unknownLabel: t.pending });
+  const germanProgress = renderProgress({
+    value: goals.germanStudyPercent ?? null,
+    label: t.study,
+    unknownLabel: t.pending,
+  });
   return `
 <section class="personal-section wrap" id="hobbies" aria-labelledby="hobbies-title">
   <div class="personal-heading"><p class="eyebrow">05 — ${t.hobbies}</p><h2 id="hobbies-title" data-reveal>${t.title}</h2><p>${t.intro}</p></div>
@@ -133,6 +146,6 @@ export function renderPersonalSections(locale, goals) {
 <section class="goals-section wrap" id="goals" aria-labelledby="goals-title">
   <div class="personal-heading"><p class="eyebrow">06 — ${t.goals}</p><h2 id="goals-title" data-reveal>${t.goalTitle}</h2><p>${t.goalIntro}</p></div>
   <div class="goal-list"><article class="goal-item" data-reveal><p class="eyebrow">${t.certification}</p><h3>${t.azure}</h3><p>${percent === null ? t.azureDetail : t.measure}</p>${progress}</article>
-  <article class="goal-item" data-reveal><p class="eyebrow">${t.goals}</p><h3>${t.german}</h3><p>${t.germanDetail}</p><dl class="goal-levels"><div><dt>${t.current}</dt><dd>${escape(goals.germanCurrent ?? t.unknown)}</dd></div><div><dt>${t.target}</dt><dd>${escape(goals.germanTarget ?? t.unknown)}</dd></div></dl></article></div>
+  <article class="goal-item" data-reveal><p class="eyebrow">${t.goals}</p><h3>${t.german}</h3><p>${t.germanDetail}</p><dl class="goal-levels"><div><dt>${t.current}</dt><dd>${escape(goals.germanCurrent ?? t.unknown)}</dd></div><div><dt>${t.target}</dt><dd>${escape(goals.germanTarget ?? t.unknown)}</dd></div></dl>${germanProgress}</article></div>
 </section>`;
 }

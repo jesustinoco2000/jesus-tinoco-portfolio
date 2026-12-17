@@ -10,7 +10,7 @@
   "scripts": {
     "build": "node site/build.mjs",
     "verify": "node scripts/verify.mjs",
-    "test": "node --test scripts/verify.test.mjs scripts/personal.test.mjs scripts/case-study.test.mjs",
+    "test": "node --test scripts/verify.test.mjs scripts/personal.test.mjs scripts/case-study.test.mjs scripts/progress.test.mjs",
     "check": "npm run build && npm test && npm run verify",
     "preview": "python -m http.server 8080 --bind 127.0.0.1 --directory site/dist",
     "test:browser": "playwright test",
