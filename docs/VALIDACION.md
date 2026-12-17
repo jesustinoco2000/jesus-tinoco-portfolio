@@ -1,5 +1,12 @@
 # Validación de la landing — 16/12/2026
 
+## Paleta y profundidad — 17/12/2026
+
+- Marfil, tinta azul, acento cobalto y superficies salvia/azul hielo; progreso verde conservado. Cambios en CSS compartido y superficies del caso, sin nuevas peticiones ni dependencias.
+- 59 pruebas Chromium y 20 pruebas unitarias correctas. Comprobados los tres idiomas, tamaños de 360 a 1440px, navegación, movimiento reducido, contenido sin JavaScript y escaneos axe A/AA sin infracciones detectadas.
+- Siete HTML y 141.636 bytes sin comprimir; presupuesto de 153.600 bytes. Incremento de 666 bytes respecto a la versión anterior; no equivale a una medición de Core Web Vitals.
+- Capturas locales de portada, trayectoria, proyecto y contacto revisadas en escritorio; portada y página completa en móvil. Se mantienen los límites de navegadores y dispositivos indicados abajo.
+
 ## Cuatro objetivos de aprendizaje — 17/12/2026
 
 - Alemán hacia A2 60%, AB-620 40%, Terraform 70% y AWS Cloud Practitioner CLF-C02 20%, según los valores del propietario. Misma presentación en los tres idiomas; no se atribuyen certificaciones ni niveles obtenidos.

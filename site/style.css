@@ -1,11 +1,14 @@
-/* Jesús Tinoco — editorial foundation, local typography and restrained glass. */
+/* Jesús Tinoco — warm paper, ink blue and sage; restrained glass and local type. */
 :root {
   color-scheme: light;
-  --bg: #f5f5f3;
-  --ink: #191c20;
-  --muted: #535a64;
-  --blue: #2157c9;
-  --line: #d9dde2;
+  --bg: #f6f5f1;
+  --ink: #172b40;
+  --muted: #52606c;
+  --blue: #2859b3;
+  --line: #d4ddd9;
+  --sage: #e8efeb;
+  --ice: #e8eef8;
+  --paper: #fffefa;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * {
@@ -79,7 +82,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #42637a;
   margin-bottom: 28px;
 }
 .status-dot {
@@ -89,6 +92,10 @@ img {
   background: var(--blue);
   border-radius: 50%;
   flex: none;
+}
+::selection {
+  background: #d4e4de;
+  color: var(--ink);
 }
 .eyebrow .status-dot {
   margin-right: 12px;
@@ -110,6 +117,7 @@ img {
 .primary {
   background: var(--ink);
   color: #fff;
+  box-shadow: 0 5px 16px #172b4012;
 }
 .primary:hover {
   background: var(--blue);
@@ -138,18 +146,20 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border: 1px solid #fff;
+  border: 1px solid #fffefa;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 32px #1420320a;
+  background: rgba(255, 254, 250, 0.94);
+  box-shadow:
+    0 8px 32px #172b400a,
+    inset 0 1px 0 #ffffffcc;
   transition:
     background 220ms,
     box-shadow 220ms,
     border-color 220ms;
 }
 .header.is-scrolled {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: #e4e8ec;
+  background: rgba(255, 254, 250, 0.94);
+  border-color: var(--line);
   box-shadow: 0 10px 38px #14203212;
 }
 .brand {
@@ -198,7 +208,7 @@ img {
   text-underline-offset: 6px;
 }
 .contact-link {
-  background: #e8ebee;
+  background: var(--sage);
   padding: 10px 18px;
   border-radius: 999px;
   font-size: 12px;
@@ -210,7 +220,7 @@ img {
 }
 @supports (backdrop-filter: blur(20px)) {
   .header {
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 254, 250, 0.82);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
@@ -233,7 +243,7 @@ its first frame is already complete. */
   letter-spacing: -0.065em;
 }
 .hero h1 span {
-  color: #858c96;
+  color: #526d8e;
 }
 .hero-intro {
   font-size: 19px;
@@ -255,9 +265,12 @@ its first frame is already complete. */
 }
 .art-halo {
   position: absolute;
-  inset: 10%;
+  inset: 3%;
   border-radius: 50%;
-  background: radial-gradient(circle, #dae6f8aa, transparent 70%);
+  /* Static color fields add depth without blur filters or an animation loop. */
+  background:
+    radial-gradient(ellipse 48% 46% at 58% 42%, #cbdcf1cc, transparent 80%),
+    radial-gradient(ellipse 44% 46% at 40% 60%, #c8dfd3bf, transparent 75%);
 }
 .glass-caption {
   position: absolute;
@@ -272,7 +285,7 @@ its first frame is already complete. */
   padding: 13px 18px;
   border: 1px solid white;
   border-radius: 999px;
-  background: #ffffffdf;
+  background: #fffefae8;
   box-shadow: 0 10px 30px #1821350c;
 }
 .glass-caption > span:not(.status-dot) {
@@ -366,7 +379,9 @@ its first frame is already complete. */
   grid-template-columns: 1.05fr 1fr;
   border-radius: 24px;
   overflow: hidden;
-  background: #fff;
+  background: var(--paper);
+  border: 1px solid #d5dfd9;
+  box-shadow: 0 18px 48px #172b4009;
 }
 .featured-copy {
   padding: 52px 44px;
@@ -548,7 +563,7 @@ its first frame is already complete. */
   padding-top: 20px;
 }
 .journey {
-  background: #eceeec;
+  background: linear-gradient(120deg, var(--sage), #edf1ed 65%, #e8eef3);
   padding: 110px 0;
 }
 .journey .section-heading {
@@ -642,6 +657,8 @@ its first frame is already complete. */
   text-align: center;
   border-top: 1px solid var(--line);
   padding-block: 110px 120px;
+  /* Fade at the edges keeps the closing wash inside the editorial column. */
+  background: radial-gradient(ellipse at 50% 70%, var(--ice), transparent 72%);
 }
 /* Personal interests and goals use editorial rhythm, not additional glass cards. */
 .personal-section,

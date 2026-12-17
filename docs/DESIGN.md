@@ -18,18 +18,23 @@ Liquid glass: reservarlo para la navegación flotante y un pequeño rótulo sobr
 
 ## Tokens
 
-| Token                | Valor inicial                   | Uso                                                |
-| -------------------- | ------------------------------- | -------------------------------------------------- |
-| Fondo principal      | `#F5F5F3`                       | Blanco cálido, evita sensación clínica             |
-| Superficie           | `#FFFFFF`                       | Proyecto, CV y contenido detallado                 |
-| Texto principal      | `#191C20`                       | Titulares y cuerpo                                 |
-| Texto secundario     | `#535A64`                       | Introducciones, fechas y anotaciones               |
-| Acento               | `#2157C9`                       | Enlaces, foco y nodo activo                        |
-| Borde                | `#D9DDE2`                       | Separadores discretos                              |
-| Fondo oscuro puntual | `#151A23`                       | Una sección técnica, si aporta contraste narrativo |
-| Cristal              | `rgba(255,255,255,.82)`         | Navegación con fallback blanco                     |
-| Sombra flotante      | `0 8px 32px rgba(20,30,50,.08)` | Navegación y objeto gráfico                        |
-| Radio                | 16px / 24px / 999px             | Superficies / visual / controles cápsula           |
+| Token            | Valor actual                    | Uso                                      |
+| ---------------- | ------------------------------- | ---------------------------------------- |
+| Fondo principal  | `#F6F5F1`                       | Marfil cálido                            |
+| Superficie       | `#FFFEFA`                       | Proyecto y navegación                    |
+| Texto principal  | `#172B40`                       | Tinta azul, titulares y botones          |
+| Texto secundario | `#52606C`                       | Introducciones, fechas y anotaciones     |
+| Titular de apoyo | `#526D8E`                       | Segundo renglón de portada               |
+| Acento           | `#2859B3`                       | Enlaces, foco y señal                    |
+| Salvia           | `#E8EFEB`                       | Trayectoria y estado del caso de estudio |
+| Azul hielo       | `#E8EEF8`                       | Cierre de contacto y espacio de demo     |
+| Progreso         | `#276D49`                       | Indicadores segmentados verdes           |
+| Borde            | `#D4DDD9`                       | Separadores discretos                    |
+| Cristal          | `rgba(255,254,250,.82)`         | Navegación con fallback opaco            |
+| Sombra flotante  | `0 8px 32px rgba(23,43,64,.04)` | Navegación y objeto gráfico              |
+| Radio            | 16px / 24px / 999px             | Superficies / visual / controles cápsula |
+
+Ajuste del 17/12/2026: romper la uniformidad gris con una portada de tinta azul, halo estático azul/salvia, trayectoria tintada y cierre azul suave. Relieve contenido en el proyecto destacado mediante borde y sombra. Las listas conservan su estructura editorial; sin dependencias, nuevas peticiones ni degradados animados.
 
 Espaciado base de 8px. Contenedor máximo 1200px; márgenes fluidos entre 24 y 64px. Separación de secciones entre 88 y 144px. No usar radio de cápsula para todo. Revalidar contraste con los colores finales, especialmente sobre cristal y fondos variables.
 
