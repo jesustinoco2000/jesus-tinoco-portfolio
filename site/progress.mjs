@@ -10,7 +10,13 @@ const escape = (value) =>
   );
 
 /** Preserve exact displayed/accessible values; partial segments are not rounded. */
-export function renderProgress({ value, label, unknownLabel = 'To be defined', note = '' }) {
+export function renderProgress({
+  value,
+  label,
+  accessibleLabel = label,
+  unknownLabel = 'To be defined',
+  note = '',
+}) {
   if (
     value !== null &&
     (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100)
@@ -19,6 +25,9 @@ export function renderProgress({ value, label, unknownLabel = 'To be defined', n
   }
   if (typeof label !== 'string' || !label.trim()) {
     throw new TypeError('Progress requires a non-empty text label.');
+  }
+  if (typeof accessibleLabel !== 'string' || !accessibleLabel.trim()) {
+    throw new TypeError('Progress requires a non-empty accessible label.');
   }
   if (typeof unknownLabel !== 'string' || !unknownLabel.trim() || typeof note !== 'string') {
     throw new TypeError('Progress annotations must be text; the unknown label must not be empty.');
@@ -34,7 +43,7 @@ export function renderProgress({ value, label, unknownLabel = 'To be defined', n
     return `<span class="segmented-progress__segment" data-segment="${state}"${partial}></span>`;
   }).join('');
   const semantics = known
-    ? `role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`
+    ? `role="progressbar" aria-label="${escape(accessibleLabel)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`
     : 'aria-hidden="true"';
   const display = known ? `${value}%` : escape(unknownLabel);
 

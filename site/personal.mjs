@@ -169,12 +169,14 @@ export function renderPersonalSections(locale, goals) {
   const rows = goals.items
     .map(({ id, percent }) => {
       const [category, title, detail] = goalCopy[id][locale];
+      const heading = title.replace(/· (AB-620|CLF-C02)/g, '<span class="goal-code">· $1</span>');
       const progress = renderProgress({
         value: percent,
-        label: `${title} · ${t.study}`,
+        label: t.study,
+        accessibleLabel: `${title} · ${t.study}`,
         unknownLabel: t.pending,
       });
-      return `<article class="goal-item" data-goal-id="${id}" data-reveal><p class="eyebrow">${category}</p><h3>${title}</h3><p>${detail}</p>${progress}</article>`;
+      return `<article class="goal-item" data-goal-id="${id}" data-reveal><p class="eyebrow">${category}</p><h3>${heading}</h3><p>${detail}</p>${progress}</article>`;
     })
     .join('');
   return `

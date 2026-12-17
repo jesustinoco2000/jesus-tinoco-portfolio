@@ -38,3 +38,13 @@ test('labels and notes cannot inject HTML or attributes', () => {
   assert.ok(!html.includes('<script>') && !html.includes('<img>'));
   assert.ok(html.includes('&lt;script&gt;') && html.includes('&lt;img&gt;'));
 });
+
+test('a concise visible label can retain a context-specific accessible name', () => {
+  const html = renderProgress({
+    value: 40,
+    label: 'Study plan',
+    accessibleLabel: 'AB-620 study plan',
+  });
+  assert.ok(html.includes('aria-label="AB-620 study plan"'));
+  assert.ok(html.includes('segmented-progress__label">Study plan<'));
+});
