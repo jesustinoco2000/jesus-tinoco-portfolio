@@ -84,7 +84,7 @@ Tres entradas compactas: **IAM Automation Sandbox**, **Terraform Azure Lab**, **
 
 Titular: **Una base de ingeniería. Una evolución hacia cloud.**
 
-Dos o tres hitos legibles: Ingeniería de Telecomunicaciones, prácticas AICIA y experiencia IAM/automatización descrita en el CV. Mantener fecha y fuente de actualización visibles en la página de CV. No afirmar continuidad actual en Fujitsu hasta confirmarla. AZ-104 no aparece como certificación obtenida.
+Dos o tres hitos legibles: Ingeniería de Telecomunicaciones, prácticas AICIA y experiencia IAM/automatización descrita en el CV. Mantener fecha y fuente de actualización visibles en la página de CV. No afirmar continuidad actual en Fujitsu hasta confirmarla. AZ-104 está completada según confirmación expresa de Jesús el 17/12/2026: corresponde a certificaciones obtenidas y queda fuera de las barras de objetivos en curso. No inventar fecha de obtención ni enlace de credencial.
 
 Acción: **Ver mi perfil profesional**. Hasta tener PDF actualizado, evitar un botón de descarga que no funciona.
 

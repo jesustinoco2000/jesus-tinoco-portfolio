@@ -7,7 +7,7 @@ Names verified against primary sources:
 - [Microsoft Certified: AI Agent Builder Associate — AB-620](https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/).
 - [AWS Certified Cloud Practitioner — CLF-C02](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html).
 
-Terraform is learning, with no unspecified certification added. A2 is the language learning target, not a level awarded by the percentage. AZ-104 remains a historical interest recorded from the CV, without an active progress row or invented value.
+Terraform is learning, with no unspecified certification added. A2 is the language learning target, not a level awarded by the percentage. Jesús subsequently confirmed that AZ-104 is already completed, so it remains outside the active progress rows. Its award date and credential URL have not been provided.
 
 The ordered `items` array in `site/goals.json` stores supported goal IDs and percentages. Null remains valid for future unknowns. Schema validation rejects unsupported/duplicate IDs and invalid percentages. Localized text belongs to `site/personal.mjs`.
 
