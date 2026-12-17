@@ -8,7 +8,14 @@ const goals = JSON.parse(await readFile(new URL('./goals.json', import.meta.url)
 const media = JSON.parse(await readFile(new URL('./project-media.json', import.meta.url), 'utf8'));
 const output = new URL('./dist/', import.meta.url);
 await mkdir(new URL('assets/', output), { recursive: true });
-for (const file of ['style.css', 'interactions.js', 'signal.svg', 'case-study.css', 'case.js'])
+for (const file of [
+  'style.css',
+  'interactions.js',
+  'signal.svg',
+  'case-study.css',
+  'case.js',
+  'progress.css',
+])
   await copyFile(new URL(file, import.meta.url), new URL(`assets/${file}`, output));
 for (const [locale, copy] of Object.entries(content)) {
   await mkdir(new URL(`${locale}/`, output), { recursive: true });

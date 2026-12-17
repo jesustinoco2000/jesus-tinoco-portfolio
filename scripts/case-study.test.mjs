@@ -38,13 +38,15 @@ test('invalid public video identifiers fail rather than becoming iframe URLs', (
   }
 });
 
-test('case translations include architecture and explicit future work without a completion percentage', () => {
+test('case translations include the owner-declared 85 percent development estimate', () => {
   for (const locale of ['es', 'en', 'de']) {
     const html = renderCaseStudy(locale, profile, { driveFileId: null, public: false });
     assert.ok(html.includes(`lang="${locale}"`));
     for (const name of ['Roboflow', 'Google Colab', 'Jetson', 'YOLO'])
       assert.ok(html.includes(name));
-    assert.ok(!/\b\d+(?:\.\d+)?%/.test(html));
+    assert.ok(html.includes('aria-valuenow="85"'));
+    assert.equal((html.match(/data-segment="full"/g) ?? []).length, 17);
+    assert.ok(html.includes('segmented-progress__note'));
     assert.ok(html.includes('https://github.com/jesustinoco2000/AI_PISTACHIO_CLASSIFIER'));
   }
 });

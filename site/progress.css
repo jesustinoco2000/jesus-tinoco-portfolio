@@ -1,0 +1,87 @@
+/* Shared, dependency-free indicator; the host controls its available width. */
+.segmented-progress {
+  --progress-green: #276d49;
+  --progress-track: rgba(39, 109, 73, 0.1);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: #191c20;
+}
+.segmented-progress__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+.segmented-progress__label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.segmented-progress__value {
+  flex: none;
+  color: var(--progress-green);
+  font:
+    600 13px/1.5 ui-monospace,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.segmented-progress__track {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  height: 12px;
+}
+.segmented-progress__segment {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--progress-track);
+  border-radius: 2px;
+}
+.segmented-progress__fill {
+  display: block;
+  height: 100%;
+  background: var(--progress-green);
+}
+.segmented-progress .segmented-progress__note {
+  margin: 12px 0 0;
+  color: #535a64;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.segmented-progress[data-progress-state='unknown'] {
+  --progress-track: rgba(83, 90, 100, 0.1);
+}
+.segmented-progress[data-progress-state='unknown'] .segmented-progress__value {
+  flex: initial;
+  color: #535a64;
+  text-align: right;
+  font-family: inherit;
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  .segmented-progress__heading {
+    gap: 12px;
+  }
+  .segmented-progress__track {
+    gap: 2px;
+    height: 10px;
+  }
+}
+@media (forced-colors: active) {
+  .segmented-progress__segment {
+    outline: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .segmented-progress__fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
