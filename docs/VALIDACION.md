@@ -1,5 +1,15 @@
 # Validación de la landing — 16/12/2026
 
+## Iteración de movimiento y contenido personal — 17/12/2026
+
+- 25 pruebas Chromium correctas, incluidos hobbies/objetivos en tres idiomas, scroll y cambio dinámico de movimiento reducido; axe sin infracciones detectadas.
+- 9 pruebas unitarias correctas: datos desconocidos sin barras o porcentajes, valores de estudio confirmados y rechazo de progreso/niveles inválidos.
+- Build de 63.149 bytes sin comprimir, con cuatro HTML y todos los recursos locales; sin dependencias nuevas en el navegador.
+- Revisión visual de objetivos y hobbies en escritorio y móvil. Corregido desbordamiento de palabras largas alemanas a 360/390px.
+- Presentación actualizada a ingeniero de telecomunicaciones. Se conserva la descripción factual de las prácticas; no se atribuye una especialización en electrónica.
+- Progreso AZ-104 y nivel de alemán todavía desconocidos; se muestran como pendientes, sin números inventados. Hobbies limitados a intereses declarados.
+- Se mantienen los límites de cobertura y accesibilidad indicados abajo.
+
 ## Resultado local
 
 - Build completo: raíz y documentos ES/EN/DE.
