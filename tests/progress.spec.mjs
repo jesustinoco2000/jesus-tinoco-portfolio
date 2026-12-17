@@ -21,11 +21,13 @@ for (const language of languages) {
       expect(await proposal.innerText()).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
     }
     const goals = page.locator('#goals .segmented-progress');
-    await expect(goals).toHaveCount(2);
-    for (const goal of await goals.all()) {
-      await expect(goal.getByRole('progressbar')).toHaveCount(0);
-      await expect(goal.locator('[aria-valuenow]')).toHaveCount(0);
-      await expect(goal.locator('.segmented-progress__value')).not.toBeEmpty();
+    await expect(goals).toHaveCount(4);
+    for (const [index, value] of [60, 40, 70, 20].entries()) {
+      const goal = goals.nth(index);
+      await expect(goal.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(value));
+      await expect(goal.locator('.segmented-progress__value')).toHaveText(`${value}%`);
+      await expect(goal.locator('[data-segment="full"]')).toHaveCount(value / 5);
+      await expect(goal.locator('.segmented-progress__label')).toContainText(/estudio|study|Lern/i);
     }
     await page.goto(`/${language}/projects/pistachio/`);
     const detail = page.locator('.segmented-progress');
@@ -64,7 +66,7 @@ for (const [value, full, partial] of [
     const coverage = await component.locator('[data-segment]').evaluateAll(
       (segments) =>
         segments.reduce((sum, segment) => {
-          const fill = segment.firstElementChild.getBoundingClientRect().width;
+          const fill = Number.parseFloat(getComputedStyle(segment, '::before').width);
           return sum + fill / segment.getBoundingClientRect().width;
         }, 0) * 5,
     );
@@ -105,5 +107,10 @@ test('capture progress closeups on desktop and mobile', async ({ page }) => {
       .locator('#goals .segmented-progress')
       .first()
       .screenshot({ path: `artifacts/progress-goals-${label}.png` });
+    // Section evidence excludes the sticky navigation only during the screenshot.
+    await page.locator('#goals').screenshot({
+      path: `artifacts/goals-${label}.png`,
+      style: '.header { visibility: hidden; }',
+    });
   }
 });

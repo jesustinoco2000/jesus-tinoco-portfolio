@@ -1,6 +1,20 @@
 {
-  "az104StudyPercent": null,
-  "germanCurrent": null,
-  "germanTarget": null,
-  "germanStudyPercent": null
+  "items": [
+    {
+      "id": "german-a2",
+      "percent": 60
+    },
+    {
+      "id": "ab620",
+      "percent": 40
+    },
+    {
+      "id": "terraform",
+      "percent": 70
+    },
+    {
+      "id": "aws-cloud-practitioner",
+      "percent": 20
+    }
+  ]
 }

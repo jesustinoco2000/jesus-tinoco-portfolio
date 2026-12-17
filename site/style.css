@@ -1215,3 +1215,10 @@ its first frame is already complete. */
 .goal-item > .goal-levels + .segmented-progress {
   grid-row: 4;
 }
+
+/* Keep exam identifiers intact without constraining translated goal headings. */
+.goal-code {
+  white-space: nowrap;
+  hyphens: none;
+  overflow-wrap: normal;
+}

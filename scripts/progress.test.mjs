@@ -15,7 +15,7 @@ test('known progress preserves exact values and segment coverage at boundaries',
     assert.equal((html.match(/data-segment=/g) ?? []).length, 20);
     assert.equal((html.match(/data-segment="full"/g) ?? []).length, full);
     assert.equal((html.match(/data-segment="partial"/g) ?? []).length, partial);
-    if (value === 87.5) assert.ok(html.includes('width:50%'));
+    if (value === 87.5) assert.ok(html.includes('--segment-fill:50%'));
   }
 });
 
@@ -37,4 +37,14 @@ test('labels and notes cannot inject HTML or attributes', () => {
   const html = renderProgress({ value: 85, label: '"><script>alert(1)</script>', note: '<img>' });
   assert.ok(!html.includes('<script>') && !html.includes('<img>'));
   assert.ok(html.includes('&lt;script&gt;') && html.includes('&lt;img&gt;'));
+});
+
+test('a concise visible label can retain a context-specific accessible name', () => {
+  const html = renderProgress({
+    value: 40,
+    label: 'Study plan',
+    accessibleLabel: 'AB-620 study plan',
+  });
+  assert.ok(html.includes('aria-label="AB-620 study plan"'));
+  assert.ok(html.includes('segmented-progress__label">Study plan<'));
 });

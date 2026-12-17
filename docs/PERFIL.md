@@ -15,6 +15,8 @@ Actualización 17/12/2026: revisadas las ramas main/dev del repositorio. Runtime
 
 Actualización posterior solicitada por Jesús: mostrar un 85% de avance del clasificador como estimación personal de desarrollo. Este dato procede expresamente del propietario, no de una evaluación del modelo. El mismo valor se comparte entre tarjeta y caso. Los demás proyectos, certificaciones y plan de alemán no tienen porcentaje confirmado; se representan como desconocidos.
 
+Nueva actualización de objetivos proporcionada por Jesús: alemán hacia A2 60%, preparación de AB-620 (AI Agent Builder Associate) 40%, aprendizaje de Terraform 70% y preparación de AWS Certified Cloud Practitioner (CLF-C02) 20%. Mantener solo estos cuatro objetivos visibles por ahora. Son avances de estudio declarados, no acreditaciones obtenidas. AZ-104 sigue anotada como interés histórico sin porcentaje actual.
+
 Se localizó y muestreó una grabación de 4 min 49 s sin audio que muestra la interfaz del prototipo, detecciones y estados de revisión/abierto. No demuestra visualmente la acción física del servo ni una evaluación de precisión, y su revisión de software no se ha vinculado al commit actual. El vídeo sigue privado hasta autorización concreta para compartirlo; no incorporar su identificador a fuentes públicas mientras tanto.
 
 - Otros proyectos descritos: VHDL/OFDM, STM32, redes VLAN/QoS, Codesys, optimización con Python y receptor óptico.

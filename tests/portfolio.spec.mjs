@@ -39,9 +39,7 @@ for (const language of languages) {
     expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual([]);
   });
 
-  test(`${language}: hobbies and goals are discoverable without invented progress`, async ({
-    page,
-  }) => {
+  test(`${language}: hobbies and four confirmed study goals are discoverable`, async ({ page }) => {
     await page.goto(`/${language}/`);
     const hobbies = page.locator('#hobbies');
     const goals = page.locator('#goals');
@@ -51,9 +49,17 @@ for (const language of languages) {
     await expect(goals.getByRole('heading').first()).not.toBeEmpty();
     await expect(page.locator('a[href="#hobbies"]').first()).toBeVisible();
     await expect(page.locator('a[href="#goals"]').first()).toBeVisible();
-    // Unknown progress must remain unknown, rather than looking like a measured 0%.
-    await expect(goals.locator('progress, [role="progressbar"], [aria-valuenow]')).toHaveCount(0);
-    expect(await goals.innerText()).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
+    await expect(goals.getByRole('progressbar')).toHaveCount(4);
+    expect(
+      await goals
+        .getByRole('progressbar')
+        .evaluateAll((bars) => bars.map((bar) => bar.getAttribute('aria-valuenow'))),
+    ).toEqual(['60', '40', '70', '20']);
+    for (const label of ['A2', 'AB-620', 'Terraform', 'CLF-C02'])
+      await expect(goals).toContainText(label);
+    await expect(goals).not.toContainText('AZ-104');
+    // A study target is not a claim that the owner already holds that CEFR level.
+    expect(await goals.innerText()).not.toMatch(/Nivel actual|Current level|Aktuelles Niveau/);
   });
 }
 
@@ -70,6 +76,11 @@ test('core content and contacts remain available without JavaScript', async ({ b
     expect(await page.locator('main').innerText()).toContain('Terraform');
     await expect(page.locator('#hobbies')).toBeVisible();
     await expect(page.locator('#goals')).toBeVisible();
+    expect(
+      await page
+        .locator('#goals [role="progressbar"]')
+        .evaluateAll((bars) => bars.map((bar) => bar.getAttribute('aria-valuenow'))),
+    ).toEqual(['60', '40', '70', '20']);
   }
   await context.close();
 });
