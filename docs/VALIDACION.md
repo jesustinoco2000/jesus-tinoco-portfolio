@@ -1,5 +1,11 @@
 # Validación de la landing — 16/12/2026
 
+## Cuatro objetivos de aprendizaje — 17/12/2026
+
+- Alemán hacia A2 60%, AB-620 40%, Terraform 70% y AWS Cloud Practitioner CLF-C02 20%, según los valores del propietario. Misma presentación en los tres idiomas; no se atribuyen certificaciones ni niveles obtenidos.
+- 19 pruebas unitarias correctas: esquema de objetivos, rechazo de duplicados/datos inválidos, valores exactos y progreso separado de credenciales.
+- Cada segmento usa un solo elemento y un pseudo-elemento CSS para reducir el HTML sin cambiar cobertura ni accesibilidad. Build completo de unos 141 KB sin comprimir, dentro del presupuesto de 150 KiB.
+
 ## Indicador segmentado compartido — 17/12/2026
 
 - Componente único sin JavaScript para proyectos, certificaciones y plan de estudio de alemán. El clasificador muestra 85% en la tarjeta y el caso: 17 de 20 segmentos llenos, valor proporcionado por Jesús como estimación de desarrollo.

@@ -29,7 +29,9 @@ export function renderProgress({ value, label, unknownLabel = 'To be defined', n
     const fill = known ? Math.max(0, Math.min(1, (value - index * 5) / 5)) : 0;
     const state = fill === 1 ? 'full' : fill > 0 ? 'partial' : 'empty';
     // Known progressbar children are presentational; unknown tracks are hidden below.
-    return `<span class="segmented-progress__segment" data-segment="${state}"><span class="segmented-progress__fill" style="width:${fill * 100}%"></span></span>`;
+    // Only the partial segment needs a custom width; full/empty states are CSS constants.
+    const partial = state === 'partial' ? ` style="--segment-fill:${fill * 100}%"` : '';
+    return `<span class="segmented-progress__segment" data-segment="${state}"${partial}></span>`;
   }).join('');
   const semantics = known
     ? `role="progressbar" aria-label="${escape(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"`

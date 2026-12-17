@@ -45,10 +45,15 @@
   background: var(--progress-track);
   border-radius: 2px;
 }
-.segmented-progress__fill {
+.segmented-progress__segment::before {
+  content: '';
   display: block;
+  width: var(--segment-fill, 0%);
   height: 100%;
   background: var(--progress-green);
+}
+.segmented-progress__segment[data-segment='full']::before {
+  width: 100%;
 }
 .segmented-progress .segmented-progress__note {
   margin: 12px 0 0;
@@ -80,7 +85,7 @@
     outline: 1px solid CanvasText;
     background: Canvas;
   }
-  .segmented-progress__fill {
+  .segmented-progress__segment::before {
     background: Highlight;
     forced-color-adjust: none;
   }

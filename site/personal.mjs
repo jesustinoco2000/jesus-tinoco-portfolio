@@ -22,17 +22,9 @@ const copy = {
     goals: 'Objetivos',
     goalTitle: 'Seguir aprendiendo. Con dirección.',
     goalIntro: 'Un espacio para compartir lo que quiero aprender y cómo voy avanzando.',
-    certification: 'Certificaciones cloud',
-    azure: 'Azure Administrator · AZ-104',
-    azureDetail: 'Preparación recogida en mi CV de 2025. Progreso actual por actualizar.',
-    german: 'Alemán',
-    germanDetail: 'Un objetivo de aprendizaje que quiero seguir paso a paso.',
     pending: 'Progreso por actualizar',
     study: 'Plan de estudio',
-    current: 'Nivel actual',
-    target: 'Nivel objetivo',
-    unknown: 'Por definir',
-    measure: 'Porcentaje del plan de estudio completado; no equivale a una certificación obtenida.',
+    learningNote: 'Avances de estudio declarados por mí; no equivalen a certificaciones obtenidas.',
   },
   en: {
     hobbies: 'Hobbies and interests',
@@ -52,18 +44,9 @@ const copy = {
     goals: 'Goals',
     goalTitle: 'Keep learning. With direction.',
     goalIntro: 'A place to share what I want to learn and how I am progressing.',
-    certification: 'Cloud certifications',
-    azure: 'Azure Administrator · AZ-104',
-    azureDetail: 'Preparation recorded in my 2025 CV. Current progress needs updating.',
-    german: 'German',
-    germanDetail: 'A learning goal to work towards step by step.',
     pending: 'Progress to be updated',
     study: 'Study plan',
-    current: 'Current level',
-    target: 'Target level',
-    unknown: 'To be defined',
-    measure:
-      'Percentage of the study plan completed; this does not mean the certification has been earned.',
+    learningNote: 'Self-reported study progress; it does not mean a certification has been earned.',
   },
   de: {
     hobbies: 'Hobbys und Interessen',
@@ -83,43 +66,95 @@ const copy = {
     goals: 'Ziele',
     goalTitle: 'Weiterlernen. Mit Richtung.',
     goalIntro: 'Hier teile ich, was ich lernen möchte und wie ich vorankomme.',
-    certification: 'Cloud-Zertifizierungen',
-    azure: 'Azure Administrator · AZ-104',
-    azureDetail: 'Vorbereitung laut Lebenslauf 2025. Aktueller Fortschritt noch zu aktualisieren.',
-    german: 'Deutsch',
-    germanDetail: 'Ein Lernziel, das ich Schritt für Schritt verfolgen möchte.',
     pending: 'Fortschritt noch zu aktualisieren',
     study: 'Lernplan',
-    current: 'Aktuelles Niveau',
-    target: 'Zielniveau',
-    unknown: 'Noch offen',
-    measure: 'Anteil des abgeschlossenen Lernplans; dies bedeutet keine erworbene Zertifizierung.',
+    learningNote: 'Selbst angegebener Lernfortschritt; keine bereits erworbene Zertifizierung.',
   },
 };
 
-const escape = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
-  );
+/** Approved learning goals; titles distinguish study from achieved credentials. */
+const goalCopy = {
+  'german-a2': {
+    es: [
+      'Idioma · en aprendizaje',
+      'Alemán · objetivo A2',
+      'Avance del plan de estudio hacia el nivel A2.',
+    ],
+    en: ['Language · learning', 'German · A2 goal', 'Progress through the study plan towards A2.'],
+    de: ['Sprache · im Aufbau', 'Deutsch · Ziel A2', 'Fortschritt im Lernplan auf dem Weg zu A2.'],
+  },
+  ab620: {
+    es: [
+      'Microsoft · certificación en preparación',
+      'AI Agent Builder Associate · AB-620',
+      'Preparación para desarrollar e integrar agentes de IA con Microsoft Copilot Studio.',
+    ],
+    en: [
+      'Microsoft · certification preparation',
+      'AI Agent Builder Associate · AB-620',
+      'Preparing to build and integrate AI agents with Microsoft Copilot Studio.',
+    ],
+    de: [
+      'Microsoft · Zertifizierungsvorbereitung',
+      'AI Agent Builder Associate · AB-620',
+      'Vorbereitung auf Entwicklung und Integration von KI-Agenten mit Microsoft Copilot Studio.',
+    ],
+  },
+  terraform: {
+    es: [
+      'Tecnología · en aprendizaje',
+      'Terraform',
+      'Aprendizaje de infraestructura como código y entornos reproducibles.',
+    ],
+    en: [
+      'Technology · learning',
+      'Terraform',
+      'Learning infrastructure as code and reproducible environments.',
+    ],
+    de: [
+      'Technologie · im Aufbau',
+      'Terraform',
+      'Infrastruktur als Code und reproduzierbare Umgebungen erlernen.',
+    ],
+  },
+  'aws-cloud-practitioner': {
+    es: [
+      'AWS · certificación en preparación',
+      'AWS Certified Cloud Practitioner · CLF-C02',
+      'Preparación en fundamentos cloud, servicios, seguridad y costes de AWS.',
+    ],
+    en: [
+      'AWS · certification preparation',
+      'AWS Certified Cloud Practitioner · CLF-C02',
+      'Preparing in AWS cloud fundamentals, services, security and costs.',
+    ],
+    de: [
+      'AWS · Zertifizierungsvorbereitung',
+      'AWS Certified Cloud Practitioner · CLF-C02',
+      'Vorbereitung auf AWS-Cloud-Grundlagen, Dienste, Sicherheit und Kosten.',
+    ],
+  },
+};
 
-/** Fail the build instead of publishing invalid or misleading progress data. */
+/** Reject duplicates, unsupported goals and invalid percentages before publishing. */
 export function validateGoals(goals) {
-  const percent = goals.az104StudyPercent;
-  if (percent !== null && (!Number.isFinite(percent) || percent < 0 || percent > 100)) {
-    throw new Error('AZ-104 study progress must be null or a number between 0 and 100.');
-  }
-  const germanPercent = goals.germanStudyPercent ?? null;
-  if (
-    germanPercent !== null &&
-    (!Number.isFinite(germanPercent) || germanPercent < 0 || germanPercent > 100)
-  ) {
-    throw new Error('German study progress must be null or a number between 0 and 100.');
-  }
-  for (const key of ['germanCurrent', 'germanTarget']) {
-    if (goals[key] !== null && !['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(goals[key])) {
-      throw new Error(`${key} must be null or a CEFR level.`);
+  if (!goals || !Array.isArray(goals.items))
+    throw new TypeError('Learning goals must be an items array.');
+  const ids = new Set();
+  for (const item of goals.items) {
+    if (!item || !Object.hasOwn(goalCopy, item.id) || ids.has(item.id)) {
+      throw new TypeError('Learning goal IDs must be supported and unique.');
     }
+    if (
+      item.percent !== null &&
+      (typeof item.percent !== 'number' ||
+        !Number.isFinite(item.percent) ||
+        item.percent < 0 ||
+        item.percent > 100)
+    ) {
+      throw new TypeError('Study progress must be null or a finite number between 0 and 100.');
+    }
+    ids.add(item.id);
   }
 }
 
@@ -131,13 +166,17 @@ export function personalLinks(locale) {
 export function renderPersonalSections(locale, goals) {
   validateGoals(goals);
   const t = copy[locale];
-  const percent = goals.az104StudyPercent;
-  const progress = renderProgress({ value: percent, label: t.study, unknownLabel: t.pending });
-  const germanProgress = renderProgress({
-    value: goals.germanStudyPercent ?? null,
-    label: t.study,
-    unknownLabel: t.pending,
-  });
+  const rows = goals.items
+    .map(({ id, percent }) => {
+      const [category, title, detail] = goalCopy[id][locale];
+      const progress = renderProgress({
+        value: percent,
+        label: `${title} · ${t.study}`,
+        unknownLabel: t.pending,
+      });
+      return `<article class="goal-item" data-goal-id="${id}" data-reveal><p class="eyebrow">${category}</p><h3>${title}</h3><p>${detail}</p>${progress}</article>`;
+    })
+    .join('');
   return `
 <section class="personal-section wrap" id="hobbies" aria-labelledby="hobbies-title">
   <div class="personal-heading"><p class="eyebrow">05 — ${t.hobbies}</p><h2 id="hobbies-title" data-reveal>${t.title}</h2><p>${t.intro}</p></div>
@@ -145,7 +184,6 @@ export function renderPersonalSections(locale, goals) {
 </section>
 <section class="goals-section wrap" id="goals" aria-labelledby="goals-title">
   <div class="personal-heading"><p class="eyebrow">06 — ${t.goals}</p><h2 id="goals-title" data-reveal>${t.goalTitle}</h2><p>${t.goalIntro}</p></div>
-  <div class="goal-list"><article class="goal-item" data-reveal><p class="eyebrow">${t.certification}</p><h3>${t.azure}</h3><p>${percent === null ? t.azureDetail : t.measure}</p>${progress}</article>
-  <article class="goal-item" data-reveal><p class="eyebrow">${t.goals}</p><h3>${t.german}</h3><p>${t.germanDetail}</p><dl class="goal-levels"><div><dt>${t.current}</dt><dd>${escape(goals.germanCurrent ?? t.unknown)}</dd></div><div><dt>${t.target}</dt><dd>${escape(goals.germanTarget ?? t.unknown)}</dd></div></dl>${germanProgress}</article></div>
+  <div class="goal-list">${rows}</div><p class="source-note goal-measure-note">${t.learningNote}</p>
 </section>`;
 }

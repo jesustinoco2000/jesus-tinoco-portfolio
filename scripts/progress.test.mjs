@@ -15,7 +15,7 @@ test('known progress preserves exact values and segment coverage at boundaries',
     assert.equal((html.match(/data-segment=/g) ?? []).length, 20);
     assert.equal((html.match(/data-segment="full"/g) ?? []).length, full);
     assert.equal((html.match(/data-segment="partial"/g) ?? []).length, partial);
-    if (value === 87.5) assert.ok(html.includes('width:50%'));
+    if (value === 87.5) assert.ok(html.includes('--segment-fill:50%'));
   }
 });
 
