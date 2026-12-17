@@ -1,3 +1,4 @@
+import { personalLinks, renderPersonalSections } from './personal.mjs';
 /** Semantic page template. Dynamic profile values are escaped at the boundary. */
 const esc = (value) =>
   String(value).replace(
@@ -5,7 +6,7 @@ const esc = (value) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 const arrow = '<span aria-hidden="true">↗</span>';
-export function renderPage(locale, t, p) {
+export function renderPage(locale, t, p, goals) {
   const sections = ['projects', 'journey', 'about'];
   return `<!doctype html>
 <html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(t.title)}</title><meta name="description" content="${esc(t.description)}"><meta property="og:title" content="${esc(t.title)}"><meta property="og:description" content="${esc(t.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${{ es: 'es_ES', en: 'en_GB', de: 'de_DE' }[locale]}">${['es', 'en', 'de'].map((l) => `<link rel="alternate" hreflang="${l}" href="../${l}/">`).join('')}<link rel="alternate" hreflang="x-default" href="../es/"><link rel="icon" href="../assets/signal.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/interactions.js" defer></script></head>
@@ -24,7 +25,8 @@ export function renderPage(locale, t, p) {
     )
     .join('')}</div></section>
 <section class="journey" id="journey" aria-labelledby="journey-title"><div class="wrap"><p class="eyebrow">03 — ${t.journey}</p><div class="section-heading"><h2 id="journey-title" data-reveal>${t.journeyTitle}</h2><p class="source-note">${t.source}</p></div><ol class="timeline">${t.career.map((c) => `<li data-reveal><span class="date">${c[0]}</span><div><h3>${c[1]}</h3><p class="role">${c[2]}</p><p>${c[3]}</p></div></li>`).join('')}</ol><div class="career-notes"><p>${t.footnote}</p><p>${t.credentials}</p></div></div></section>
-<section class="about wrap" id="about" aria-labelledby="about-title"><div><p class="eyebrow">04 — ${t.about}</p><h2 id="about-title" data-reveal>${t.aboutTitle}</h2></div><div class="about-copy"><p class="large-copy">${t.aboutBody}</p><p>${t.aboutEnd}</p><ol class="principles">${t.principles.map((s, i) => `<li><span>0${i + 1}</span>${s}</li>`).join('')}</ol></div></section>
-<section class="contact wrap" id="contact" aria-labelledby="contact-title"><p class="eyebrow">05 — ${t.contactLabel}</p><h2 id="contact-title" data-reveal>${t.contactTitle}</h2><p>${t.contactBody}</p><a class="button primary" href="mailto:${esc(p.email)}">${t.email} ${arrow}</a><div class="contact-socials"><a href="${esc(p.linkedin)}">LinkedIn ${arrow}</a><a href="${esc(p.github)}">GitHub ${arrow}</a></div></section></main>
+<section class="about wrap" id="about" aria-labelledby="about-title"><div><p class="eyebrow">04 — ${t.about}</p><h2 id="about-title" data-reveal>${t.aboutTitle}</h2></div><div class="about-copy"><p class="large-copy">${t.aboutBody}</p><p>${t.aboutEnd}</p><ol class="principles">${t.principles.map((s, i) => `<li><span>0${i + 1}</span>${s}</li>`).join('')}</ol>${personalLinks(locale)}</div></section>
+${renderPersonalSections(locale, goals)}
+<section class="contact wrap" id="contact" aria-labelledby="contact-title"><p class="eyebrow">07 — ${t.contactLabel}</p><h2 id="contact-title" data-reveal>${t.contactTitle}</h2><p>${t.contactBody}</p><a class="button primary" href="mailto:${esc(p.email)}">${t.email} ${arrow}</a><div class="contact-socials"><a href="${esc(p.linkedin)}">LinkedIn ${arrow}</a><a href="${esc(p.github)}">GitHub ${arrow}</a></div></section></main>
 <footer class="footer wrap"><span>© ${new Date().getUTCFullYear()} Jesús Tinoco</span><span>${t.footer}</span><a href="#top">${t.back} <span aria-hidden="true">↑</span></a></footer></body></html>`;
 }

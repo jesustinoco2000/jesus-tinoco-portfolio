@@ -35,4 +35,6 @@ Open this repository folder in Codex and read AGENTS.md. The coordinator assigns
 
 ## Content status
 
+Hobbies are limited to declared interests in design, AI and automation. Edit `site/goals.json` to record confirmed study progress (0–100) and German current/target CEFR levels. `null` means unknown and renders as text without a progress bar. A study percentage does not represent exam success; language levels are not converted to percentages. Professional positioning is telecommunications engineering, without claiming a specialization in electronics.
+
 Professional history is based on a December 2025 CV and is labelled accordingly. Current employment, certifications and project results must be reconfirmed before presenting them as current facts. Proposed labs are labelled as proposals. A German translation does not claim German proficiency. The pistachio illustration is a schematic, not a photograph of the hardware.

@@ -38,6 +38,23 @@ for (const language of languages) {
       .analyze();
     expect(scan.violations, JSON.stringify(scan.violations, null, 2)).toEqual([]);
   });
+
+  test(`${language}: hobbies and goals are discoverable without invented progress`, async ({
+    page,
+  }) => {
+    await page.goto(`/${language}/`);
+    const hobbies = page.locator('#hobbies');
+    const goals = page.locator('#goals');
+    await expect(hobbies).toBeVisible();
+    await expect(goals).toBeVisible();
+    await expect(hobbies.getByRole('heading').first()).not.toBeEmpty();
+    await expect(goals.getByRole('heading').first()).not.toBeEmpty();
+    await expect(page.locator('a[href="#hobbies"]').first()).toBeVisible();
+    await expect(page.locator('a[href="#goals"]').first()).toBeVisible();
+    // Unknown progress must remain unknown, rather than looking like a measured 0%.
+    await expect(goals.locator('progress, [role="progressbar"], [aria-valuenow]')).toHaveCount(0);
+    expect(await goals.innerText()).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
+  });
 }
 
 test('core content and contacts remain available without JavaScript', async ({ browser }) => {
@@ -51,6 +68,8 @@ test('core content and contacts remain available without JavaScript', async ({ b
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
     expect(await page.locator('main').innerText()).toContain('Terraform');
+    await expect(page.locator('#hobbies')).toBeVisible();
+    await expect(page.locator('#goals')).toBeVisible();
   }
   await context.close();
 });
@@ -94,6 +113,49 @@ test('reduced motion stops decorative animation', async ({ page }) => {
   expect(active).toBe(0);
 });
 
+test('hero movement follows scroll and resets when reduced motion changes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/es/');
+  const art = page.locator('.hero-art img');
+  const start = await art.evaluate((element) => getComputedStyle(element).transform);
+  // Use native scrolling and observe the rendered behavior rather than implementation variables.
+  await page.evaluate(() => window.scrollTo({ top: 280, behavior: 'instant' }));
+  await expect
+    .poll(() => art.evaluate((element) => getComputedStyle(element).transform))
+    .not.toBe(start);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect
+    .poll(() => art.evaluate((element) => getComputedStyle(element).transform))
+    .toBe('none');
+});
+
+test('the hero has no autonomous idle animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/es/');
+  const art = page.locator('.hero-art img');
+  expect(
+    await art.evaluate(
+      (element) =>
+        element.getAnimations({ subtree: true }).filter((animation) => {
+          const timing = animation.effect?.getTiming();
+          return timing?.iterations === Infinity;
+        }).length,
+    ),
+  ).toBe(0);
+  const initial = await art.evaluate((element) => getComputedStyle(element).transform);
+  // Two independent frames verify that an idle hero stays still after initial rendering.
+  const afterFrames = await art.evaluate(
+    (element) =>
+      new Promise((resolve) => {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => resolve(getComputedStyle(element).transform)),
+        );
+      }),
+  );
+  expect(afterFrames).toBe(initial);
+});
+
 test('capture desktop and mobile evidence', async ({ page }) => {
   await mkdir('artifacts', { recursive: true });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -107,5 +169,7 @@ test('capture desktop and mobile evidence', async ({ page }) => {
     if (label === 'desktop') {
       await page.screenshot({ path: 'artifacts/hero-desktop.png', fullPage: false });
     }
+    await page.locator('#goals').screenshot({ path: `artifacts/personal-${label}.png` });
+    await page.locator('#hobbies').screenshot({ path: `artifacts/hobbies-${label}.png` });
   }
 });

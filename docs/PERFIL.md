@@ -14,6 +14,8 @@ Fuente privada: CV JESUS_TINOCO_09_11.pdf, modificado 15/12/2025, leído desde G
 
 ## Interpretación profesional
 
+Preferencia explícita del usuario (17/12/2026): presentarse como ingeniero de telecomunicaciones, sin afirmar una especialización en electrónica. Sus prácticas pueden mantener su descripción técnica real. Intereses declarados adicionales: estilo, diseño e interfaces; solicita sección de hobbies y objetivos. No se conoce todavía progreso actual de certificaciones ni nivel de alemán.
+
 Posicionamiento propuesto: ingeniero que automatiza sistemas, desde el dispositivo hasta la infraestructura cloud. IAM aporta un problema real; electrónica y edge AI aportan diferenciación. Terraform e IA agéntica deben demostrarse con proyectos verificables, sin presentarlos como experiencia profesional ya acreditada.
 
 Evitar dispersar la portada con todas las tecnologías. Priorizar cloud/IAM/automatización y usar el proyecto de pistachos para enseñar integración hardware-software. Objetivos de puestos pendientes de confirmar: Cloud Automation Engineer, Cloud Engineer o evolución a Platform/DevOps.
