@@ -3,7 +3,7 @@ export const content = {
   es: {
     title: 'Jesús Tinoco — Ingeniería, IA y cloud',
     description:
-      'Del dispositivo a la nube. Electrónica, inteligencia artificial y automatización en el portfolio de Jesús Tinoco.',
+      'Ingeniería de telecomunicaciones, inteligencia artificial y automatización en el portfolio de Jesús Tinoco.',
     skip: 'Saltar al contenido',
     navigation: 'Navegación principal',
     languages: 'Elegir idioma',
@@ -11,7 +11,7 @@ export const content = {
     label: 'Ingeniería · IA · Automatización',
     hero: ['De la señal', 'al sistema.'],
     intro:
-      'Soy Jesús. Me gusta entender cómo funcionan las cosas. Y construir lo que viene después.',
+      'Soy Jesús, ingeniero de telecomunicaciones. Me gusta entender cómo funcionan las cosas. Y construir lo que viene después.',
     cta: 'Explorar proyectos',
     contact: 'Hablemos',
     scroll: 'Desliza para descubrir',
@@ -51,7 +51,7 @@ export const content = {
     projectNote:
       'Proyecto descrito en mi CV de 2025. Estado del repositorio y resultados pendientes de actualizar.',
     journey: 'Mi trayectoria',
-    journeyTitle: 'Una base en electrónica. Una mirada hacia el cloud.',
+    journeyTitle: 'Ingeniería de telecomunicaciones. Una mirada hacia el cloud.',
     source:
       'Resumen basado en mi CV de diciembre de 2025. Situación profesional y credenciales pendientes de actualización.',
     career: [
@@ -71,7 +71,7 @@ export const content = {
         '2018 — 2025',
         'Universidad de Sevilla',
         'Ingeniería de Telecomunicaciones',
-        'Electrónica, señales, redes y sistemas como punto de partida.',
+        'Redes, comunicaciones y sistemas como punto de partida.',
       ],
     ],
     footnote: '¹ Inicio documentado en 2025; continuidad actual por confirmar.',
@@ -79,7 +79,7 @@ export const content = {
     about: 'Detrás de los proyectos',
     aboutTitle: 'Me interesa lo que une las piezas.',
     aboutBody:
-      'Vengo de la electrónica. Hoy mi curiosidad se extiende a la automatización, la inteligencia artificial y los sistemas cloud. Disfruto cuando una idea deja de ser abstracta: se conecta, se prueba y empieza a funcionar.',
+      'Soy ingeniero de telecomunicaciones. Mi curiosidad se extiende a la automatización, la inteligencia artificial y los sistemas cloud. Disfruto cuando una idea deja de ser abstracta: se conecta, se prueba y empieza a funcionar.',
     aboutEnd:
       'Este espacio reúne lo que construyo y las preguntas que me llevan a seguir aprendiendo.',
     principles: [
@@ -97,14 +97,15 @@ export const content = {
   en: {
     title: 'Jesús Tinoco — Engineering, AI & cloud',
     description:
-      'From device to cloud. Electronics, artificial intelligence and automation in Jesús Tinoco’s portfolio.',
+      'Telecommunications engineering, artificial intelligence and automation in Jesús Tinoco’s portfolio.',
     skip: 'Skip to content',
     navigation: 'Main navigation',
     languages: 'Choose language',
     nav: ['Projects', 'Experience', 'About'],
     label: 'Engineering · AI · Automation',
     hero: ['From signal', 'to system.'],
-    intro: 'I’m Jesús. I like understanding how things work. And building what comes next.',
+    intro:
+      'I’m Jesús, a telecommunications engineer. I like understanding how things work. And building what comes next.',
     cta: 'Explore projects',
     contact: 'Let’s talk',
     scroll: 'Scroll to discover',
@@ -143,7 +144,7 @@ export const content = {
     ],
     projectNote: 'Project described in my 2025 CV. Repository status and results need updating.',
     journey: 'My journey',
-    journeyTitle: 'Grounded in electronics. Looking towards the cloud.',
+    journeyTitle: 'Telecommunications engineering. Looking towards the cloud.',
     source:
       'Summary based on my December 2025 CV. Current employment and credentials need updating.',
     career: [
@@ -163,7 +164,7 @@ export const content = {
         '2018 — 2025',
         'University of Seville',
         'Telecommunications Engineering',
-        'Electronics, signals, networks and systems as a starting point.',
+        'Networks, communications and systems as a starting point.',
       ],
     ],
     footnote: '¹ Start date documented in 2025; current employment not yet confirmed.',
@@ -171,7 +172,7 @@ export const content = {
     about: 'Behind the projects',
     aboutTitle: 'I’m interested in what connects the pieces.',
     aboutBody:
-      'My background is in electronics. Today, my curiosity extends to automation, artificial intelligence and cloud systems. I enjoy the moment an idea becomes tangible: connected, tested and working.',
+      'I’m a telecommunications engineer. My curiosity extends to automation, artificial intelligence and cloud systems. I enjoy the moment an idea becomes tangible: connected, tested and working.',
     aboutEnd: 'This space brings together what I build and the questions that keep me learning.',
     principles: [
       'Understand before automating.',
@@ -188,7 +189,7 @@ export const content = {
   de: {
     title: 'Jesús Tinoco — Ingenieurwesen, KI & Cloud',
     description:
-      'Vom Gerät in die Cloud. Elektronik, künstliche Intelligenz und Automatisierung im Portfolio von Jesús Tinoco.',
+      'Telekommunikationstechnik, künstliche Intelligenz und Automatisierung im Portfolio von Jesús Tinoco.',
     skip: 'Zum Inhalt springen',
     navigation: 'Hauptnavigation',
     languages: 'Sprache wählen',
@@ -196,7 +197,7 @@ export const content = {
     label: 'Ingenieurwesen · KI · Automatisierung',
     hero: ['Vom Signal', 'zum System.'],
     intro:
-      'Ich bin Jesús. Ich möchte verstehen, wie Dinge funktionieren. Und entwickeln, was als Nächstes kommt.',
+      'Ich bin Jesús, Ingenieur für Telekommunikationstechnik. Ich möchte verstehen, wie Dinge funktionieren. Und entwickeln, was als Nächstes kommt.',
     cta: 'Projekte entdecken',
     contact: 'Kontakt',
     scroll: 'Scrollen und entdecken',
@@ -240,7 +241,7 @@ export const content = {
     projectNote:
       'Im Lebenslauf 2025 beschrieben. Repository-Status und Ergebnisse sind noch zu aktualisieren.',
     journey: 'Mein Werdegang',
-    journeyTitle: 'Die Basis: Elektronik. Der Blick: Richtung Cloud.',
+    journeyTitle: 'Telekommunikationstechnik. Der Blick: Richtung Cloud.',
     source:
       'Auf Grundlage meines Lebenslaufs vom Dezember 2025. Beruflicher Status und Qualifikationen sind noch zu aktualisieren.',
     career: [
@@ -260,7 +261,7 @@ export const content = {
         '2018 — 2025',
         'Universität Sevilla',
         'Telekommunikationstechnik',
-        'Elektronik, Signale, Netzwerke und Systeme als Ausgangspunkt.',
+        'Netzwerke, Kommunikation und Systeme als Ausgangspunkt.',
       ],
     ],
     footnote:
@@ -269,7 +270,7 @@ export const content = {
     about: 'Hinter den Projekten',
     aboutTitle: 'Mich interessiert, was die Teile verbindet.',
     aboutBody:
-      'Mein Hintergrund liegt in der Elektronik. Heute erstreckt sich meine Neugier auf Automatisierung, künstliche Intelligenz und Cloud-Systeme. Ich mag den Moment, in dem eine Idee greifbar wird: verbunden, getestet und funktionsfähig.',
+      'Ich bin Ingenieur für Telekommunikationstechnik. Meine Neugier erstreckt sich auf Automatisierung, künstliche Intelligenz und Cloud-Systeme. Ich mag den Moment, in dem eine Idee greifbar wird: verbunden, getestet und funktionsfähig.',
     aboutEnd: 'Hier zeige ich, was ich entwickle, und die Fragen, die mich weiterlernen lassen.',
     principles: [
       'Vor dem Automatisieren verstehen.',
