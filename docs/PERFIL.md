@@ -7,7 +7,7 @@ Fuente privada: CV JESUS_TINOCO_09_11.pdf, modificado 15/12/2025, leído desde G
 - Jesús Tinoco Álvarez. Ingeniería de Telecomunicaciones, Universidad de Sevilla, 2018–julio de 2025.
 - Fujitsu: Cloud Engineer, Access Management & Automation desde junio de 2025 según ese CV. Okta, Workflows, Python y PowerShell. No asumir continuidad actual sin confirmación.
 - AICIA: prácticas de diseño electrónico, octubre de 2024–marzo de 2025. Simulación, validación de laboratorio y documentación.
-- AZ-900 declarada en el CV. AZ-104 figuraba en preparación: no presentarla como obtenida.
+- AZ-900 declarada en el CV. AZ-104 completada, confirmado expresamente por Jesús el 17/12/2026; el CV anterior la situaba en preparación. Mantenerla fuera de las barras de objetivos en curso. Fecha de obtención y enlace de credencial pendientes de documentar.
 - Español nativo e inglés B2 declarado en 2025. Alemán: nivel desconocido. Una traducción de la web no acredita competencia lingüística.
 - Proyecto AI_PISTACHIO_CLASSIFIER: Jetson Orin Nano, Python, OpenCV, TFLite, cámara y accionamiento electromecánico. Fuente CV; estado actual y resultados del repositorio pendientes de revisión.
 
@@ -15,7 +15,7 @@ Actualización 17/12/2026: revisadas las ramas main/dev del repositorio. Runtime
 
 Actualización posterior solicitada por Jesús: mostrar un 85% de avance del clasificador como estimación personal de desarrollo. Este dato procede expresamente del propietario, no de una evaluación del modelo. El mismo valor se comparte entre tarjeta y caso. Los demás proyectos, certificaciones y plan de alemán no tienen porcentaje confirmado; se representan como desconocidos.
 
-Nueva actualización de objetivos proporcionada por Jesús: alemán hacia A2 60%, preparación de AB-620 (AI Agent Builder Associate) 40%, aprendizaje de Terraform 70% y preparación de AWS Certified Cloud Practitioner (CLF-C02) 20%. Mantener solo estos cuatro objetivos visibles por ahora. Son avances de estudio declarados, no acreditaciones obtenidas. AZ-104 sigue anotada como interés histórico sin porcentaje actual.
+Nueva actualización de objetivos proporcionada por Jesús: alemán hacia A2 60%, preparación de AB-620 (AI Agent Builder Associate) 40%, aprendizaje de Terraform 70% y preparación de AWS Certified Cloud Practitioner (CLF-C02) 20%. Mantener solo estos cuatro objetivos visibles por ahora. Son avances de estudio declarados, no acreditaciones obtenidas. AZ-104 queda fuera porque ya está completada, no porque su progreso sea desconocido.
 
 Se localizó y muestreó una grabación de 4 min 49 s sin audio que muestra la interfaz del prototipo, detecciones y estados de revisión/abierto. No demuestra visualmente la acción física del servo ni una evaluación de precisión, y su revisión de software no se ha vinculado al commit actual. El vídeo sigue privado hasta autorización concreta para compartirlo; no incorporar su identificador a fuentes públicas mientras tanto.
 
